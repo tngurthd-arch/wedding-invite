@@ -3,202 +3,424 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>신랑 OOO ♥ 신부 OOO 결혼합니다</title>
+  <title>수혁 & 지원 결혼합니다</title>
 
   <!-- 카카오톡 공유 미리보기 (OG 태그) -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="OOO ♥ OOO 결혼식에 초대합니다" />
+  <meta property="og:title" content="수혁 & 지원의 결혼식에 초대합니다" />
   <meta property="og:description" content="2026년 00월 00일 (토) 오후 0시 | OO웨딩홀" />
-  <meta property="og:image" content="https://내사이트주소/images/og.jpg" />
+  <meta property="og:image" content="https://tngurthd-arch.github.io/wedding-invite/images/main.jpg" />
 
-  <!-- 웹폰트 (고운바탕 & 프리텐다드) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet" />
+  <!-- 구글 폰트: 필기체(Alex Brush), 영문 세리프(Cormorant Garamond), 한글 고딕(Pretendard / Noto Sans KR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet" />
 
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background-color: #f4f4f4;
-      font-family: 'Pretendard', sans-serif;
-      color: #333;
-      line-height: 1.7;
+    :root {
+      --bg-light: #f4f3ef;      /* 상단 따뜻한 오프화이트 배경 */
+      --bg-plum: #402145;       /* 하단 딥 플럼(보라) 배경 */
+      --text-dark: #222222;
+      --text-muted: #777777;
+      --border-color: #111111;
     }
-    /* 모바일 화면 폭 중앙 정렬 */
-    .container {
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #dcdcd9; /* PC 화면에서 바깥 여백 배경 */
+      font-family: 'Noto Sans KR', sans-serif;
+      color: var(--text-dark);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 모바일 청첩장 컨테이너 (최대 480px) */
+    .wrapper {
       max-width: 480px;
       margin: 0 auto;
-      background-color: #ffffff;
-      box-shadow: 0 0 20px rgba(0,0,0,0.05);
-      overflow: hidden;
-    }
-    section { padding: 60px 24px; text-align: center; }
-    .serif { font-family: 'Gowun Batang', serif; }
-
-    /* 1. 메인 표지 */
-    .hero { padding: 0; }
-    .hero img { width: 100%; display: block; object-fit: cover; }
-    .hero-text { padding: 40px 20px; }
-    .hero-text h1 { font-size: 22px; font-weight: 400; letter-spacing: 2px; margin-bottom: 12px; }
-    .hero-text p { font-size: 14px; color: #666; }
-
-    /* 2. 초대 문구 & 혼주 */
-    .invite-msg { font-size: 15px; white-space: pre-line; margin-bottom: 36px; }
-    .parents { font-size: 14px; color: #444; line-height: 2; }
-    .parents strong { color: #111; }
-
-    /* 3. 갤러리 그리드 */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      margin-top: 24px;
-    }
-    .gallery-grid img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      display: block;
+      background-color: var(--bg-light);
+      min-height: 100vh;
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.12);
+      position: relative;
+      overflow-x: hidden;
     }
 
-    /* 4. 오시는 길 버튼 */
-    .map-btns { display: flex; gap: 8px; justify-content: center; margin-top: 20px; }
-    .btn {
-      padding: 10px 16px;
-      border: 1px solid #ddd;
-      border-radius: 6px;
-      text-decoration: none;
-      color: #333;
-      font-size: 13px;
-      background: #fff;
-      cursor: pointer;
-    }
-
-    /* 5. 계좌번호 아코디언 */
-    details {
-      margin: 10px 0;
-      border: 1px solid #eee;
-      border-radius: 8px;
-      text-align: left;
-      overflow: hidden;
-    }
-    summary {
-      padding: 14px 18px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      background: #fafafa;
-      list-style: none;
-    }
-    .account-item {
+    /* 상단 헤더 & 햄버거 메뉴 */
+    header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 18px;
-      border-top: 1px solid #eee;
-      font-size: 13px;
-    }
-    .copy-btn {
-      padding: 5px 10px;
-      font-size: 12px;
-      background: #333;
-      color: #fff;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
+      padding: 20px 24px;
+      background-color: var(--bg-light);
     }
 
-    /* 토스트 알림 */
-    #toast {
-      position: fixed;
-      bottom: 30px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(0,0,0,0.8);
-      color: #fff;
-      padding: 10px 20px;
-      border-radius: 20px;
-      font-size: 13px;
-      opacity: 0;
-      transition: opacity 0.3s;
-      pointer-events: none;
+    .header-title {
+      font-family: 'Alex Brush', cursive;
+      font-size: 20px;
+      color: #444;
+      letter-spacing: 0.5px;
     }
-    #toast.show { opacity: 1; }
+
+    .menu-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 4px;
+    }
+
+    .menu-btn span {
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      background-color: #333;
+    }
+
+    /* 드롭다운 내비게이션 메뉴 */
+    .nav-menu {
+      display: none;
+      background-color: #ebe9e2;
+      padding: 16px 24px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .nav-menu.open {
+      display: block;
+    }
+
+    .nav-menu a {
+      display: block;
+      padding: 10px 0;
+      color: #333;
+      text-decoration: none;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .nav-menu a:last-child {
+      border-bottom: none;
+    }
+
+    /* 섹션 1: 상단 메인 표지 */
+    .hero-top {
+      background-color: var(--bg-light);
+      padding: 40px 24px 56px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 가운데 정사각형 사진 프레임 */
+    .photo-frame {
+      width: 72%;
+      max-width: 280px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto 76px;
+      border: 2px solid var(--border-color);
+      overflow: hidden;
+      background-color: #000;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      /* 흑백 느낌을 빼고 원래 초록색 들판 컬러로 보고 싶으면 아래 한 줄을 지우세요 */
+      filter: grayscale(100%) contrast(1.08);
+    }
+
+    /* 좌측 정렬 웨딩 데이 타이포 */
+    .hero-info {
+      text-align: left;
+      padding-left: 4px;
+    }
+
+    .wedding-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 6px;
+    }
+
+    .couple-names {
+      font-family: 'Alex Brush', cursive;
+      font-size: 46px;
+      font-weight: 400;
+      line-height: 1.05;
+      color: #111;
+      margin-bottom: 14px;
+    }
+
+    .couple-names span.amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-style: italic;
+      margin: 0 4px;
+      color: #333;
+    }
+
+    .wedding-meta {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #666;
+      font-weight: 300;
+    }
+
+    /* 섹션 2: 하단 딥 플럼 (Join us) */
+    .hero-bottom {
+      background-color: var(--bg-plum);
+      color: #ffffff;
+      padding: 84px 24px 72px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 360px;
+    }
+
+    .join-script {
+      font-family: 'Alex Brush', cursive;
+      font-size: 38px;
+      line-height: 1.25;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.94);
+      margin-bottom: 84px;
+    }
+
+    .parents-info {
+      font-size: 14px;
+      line-height: 2;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    .parents-info .rel {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.5);
+      margin: 0 6px;
+    }
+
+    .parents-info .name {
+      font-weight: 500;
+      color: #ffffff;
+    }
+
+    /* 공통 하단 섹션 (인사말, 오시는 길, 마음 전하실 곳) */
+    .section {
+      padding: 64px 24px;
+      background-color: var(--bg-light);
+      text-align: center;
+      border-top: 1px solid #e3e1da;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--bg-plum);
+      margin-bottom: 24px;
+    }
+
+    .greeting-text {
+      font-size: 14px;
+      line-height: 2;
+      color: #444;
+      font-weight: 300;
+      word-break: keep-all;
+    }
+
+    /* 오시는 길 버튼 */
+    .location-info {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #444;
+      margin-bottom: 24px;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-link {
+      flex: 1;
+      max-width: 140px;
+      padding: 12px 0;
+      border: 1px solid #ccc;
+      background-color: #fff;
+      color: #222;
+      text-decoration: none;
+      font-size: 13px;
+      border-radius: 2px;
+    }
+
+    /* 계좌번호 복사 박스 */
+    .account-box {
+      background-color: #fff;
+      border: 1px solid #e0ded8;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .account-box .acc-owner {
+      font-weight: 500;
+      color: #222;
+      margin-bottom: 4px;
+    }
+
+    .account-box .acc-num {
+      color: #666;
+    }
+
+    .copy-btn {
+      padding: 8px 14px;
+      background-color: var(--bg-plum);
+      color: #fff;
+      border: none;
+      font-size: 12px;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+
+    footer {
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 11px;
+      color: #999;
+      background-color: #ebe9e2;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- 표지 -->
-    <section class="hero">
-      <img src="images/main.jpg" alt="웨딩 메인 사진" />
-      <div class="hero-text serif">
-        <h1>OOO &nbsp;|&nbsp; OOO</h1>
-        <p>2026. 00. 00 (토) 오후 0:00<br />OO웨딩홀 O층 OO홀</p>
+  <div class="wrapper">
+    <!-- 상단 헤더 -->
+    <header>
+      <div class="header-title">Wedding of Soohyuk &amp; Jiwon</div>
+      <button class="menu-btn" onclick="toggleMenu()" aria-label="메뉴 열기">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <!-- 숨김 메뉴 -->
+    <nav class="nav-menu" id="navMenu">
+      <a href="#greeting" onclick="toggleMenu()">모시는 글</a>
+      <a href="#location" onclick="toggleMenu()">오시는 길</a>
+      <a href="#account" onclick="toggleMenu()">마음 전하실 곳</a>
+    </nav>
+
+    <!-- 메인 상단 (아이보리 배경 + 흑백 프레임 사진 + 영문 필기체) -->
+    <section class="hero-top">
+      <div class="photo-frame">
+        <img src="images/main.jpg" alt="웨딩 메인 사진" />
+      </div>
+
+      <div class="hero-info">
+        <div class="wedding-label">Wedding Day,</div>
+        <h1 class="couple-names">
+          soohyuk <span class="amp">&amp;</span> jiwon
+        </h1>
+        <div class="wedding-meta">
+          2026.00.00 오후 0시<br />
+          OO웨딩홀 O층 OO홀
+        </div>
       </div>
     </section>
 
-    <!-- 초대 문구 -->
-    <section>
-      <p class="invite-msg serif">
-        서로 다른 두 사람이 만나
-        사랑으로 하나 되는 날,
-        귀한 걸음으로 축복해 주시면
-        더없는 기쁨으로 간직하겠습니다.
+    <!-- 메인 하단 (딥 플럼 배경 + Join us + 혼주 성함) -->
+    <section class="hero-bottom">
+      <div class="join-script">
+        Join us<br />
+        for our wedding
+      </div>
+
+      <div class="parents-info">
+        <div>
+          아버지성함 · 어머니성함 <span class="rel">의 아들</span> <span class="name">수혁</span>
+        </div>
+        <div>
+          아버지성함 · 어머니성함 <span class="rel">의 딸</span> <span class="name">지원</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 인사말 -->
+    <section class="section" id="greeting">
+      <div class="section-title">Invitation</div>
+      <p class="greeting-text">
+        서로가 마주 보며 다져온 사랑을<br />
+        이제 함께 한 곳을 바라보며 걸어가려 합니다.<br /><br />
+        소중한 분들을 모시고<br />
+        저희 두 사람의 새로운 시작을<br />
+        함께 축복해 주시면 감사하겠습니다.
       </p>
-      <div class="parents">
-        <div>김OO · 이OO의 장남 <strong>OOO</strong></div>
-        <div>박OO · 최OO의 장녀 <strong>OOO</strong></div>
-      </div>
-    </section>
-
-    <!-- 갤러리 -->
-    <section>
-      <h2 class="serif" style="font-size:18px; font-weight:400;">GALLERY</h2>
-      <div class="gallery-grid">
-        <img src="images/gallery/01.jpg" alt="웨딩사진 1" />
-        <img src="images/gallery/02.jpg" alt="웨딩사진 2" />
-        <img src="images/gallery/03.jpg" alt="웨딩사진 3" />
-      </div>
     </section>
 
     <!-- 오시는 길 -->
-    <section>
-      <h2 class="serif" style="font-size:18px; font-weight:400;">LOCATION</h2>
-      <p style="font-size:14px; margin-top:16px;">서울특별시 OO구 OO로 00, OO웨딩홀 O층</p>
-      <div class="map-btns">
-        <a href="https://map.naver.com/" target="_blank" class="btn">네이버지도</a>
-        <a href="https://map.kakao.com/" target="_blank" class="btn">카카오맵</a>
-        <a href="https://tmap.life/" target="_blank" class="btn">티맵</a>
+    <section class="section" id="location">
+      <div class="section-title">Location</div>
+      <div class="location-info">
+        <strong>OO웨딩홀 O층 OO홀</strong><br />
+        서울특별시 OO구 OO로 000<br />
+        Tel. 02-000-0000
+      </div>
+      <div class="btn-group">
+        <a href="https://map.naver.com" target="_blank" class="btn-link">네이버 지도</a>
+        <a href="https://map.kakao.com" target="_blank" class="btn-link">카카오맵</a>
       </div>
     </section>
 
     <!-- 마음 전하실 곳 -->
-    <section>
-      <h2 class="serif" style="font-size:18px; font-weight:400; margin-bottom:20px;">마음 전하실 곳</h2>
-      <details>
-        <summary>신랑측 계좌번호 보기</summary>
-        <div class="account-item">
-          <div>신랑 OOO<br /><strong>신한 110-000-000000</strong></div>
-          <button class="copy-btn" onclick="copyText('110-000-000000')">복사</button>
+    <section class="section" id="account">
+      <div class="section-title">Account</div>
+      <div class="account-box">
+        <div>
+          <div class="acc-owner">신랑 송수혁</div>
+          <div class="acc-num">OO은행 000-0000-0000-00</div>
         </div>
-      </details>
-      <details>
-        <summary>신부측 계좌번호 보기</summary>
-        <div class="account-item">
-          <div>신부 OOO<br /><strong>국민 000000-00-000000</strong></div>
-          <button class="copy-btn" onclick="copyText('000000-00-000000')">복사</button>
+        <button class="copy-btn" onclick="copyText('000-0000-0000-00')">복사</button>
+      </div>
+      <div class="account-box">
+        <div>
+          <div class="acc-owner">신부 지원</div>
+          <div class="acc-num">OO은행 000-0000-0000-00</div>
         </div>
-      </details>
+        <button class="copy-btn" onclick="copyText('000-0000-0000-00')">복사</button>
+      </div>
     </section>
+
+    <footer>
+      © 2026 Soohyuk &amp; Jiwon. All rights reserved.
+    </footer>
   </div>
 
-  <div id="toast">계좌번호가 복사되었습니다.</div>
-
   <script>
+    function toggleMenu() {
+      document.getElementById('navMenu').classList.toggle('open');
+    }
+
     function copyText(text) {
       navigator.clipboard.writeText(text).then(() => {
-        const toast = document.getElementById('toast');
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2000);
+        alert('계좌번호가 복사되었습니다.');
+      }).catch(() => {
+        alert('복사에 실패했습니다. 직접 입력해 주세요.');
       });
     }
   </script>
