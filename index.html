@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>신랑 OOO ♥ 신부 OOO 결혼합니다</title>
+
+  <!-- 카카오톡 공유 미리보기 (OG 태그) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="OOO ♥ OOO 결혼식에 초대합니다" />
+  <meta property="og:description" content="2026년 00월 00일 (토) 오후 0시 | OO웨딩홀" />
+  <meta property="og:image" content="https://내사이트주소/images/og.jpg" />
+
+  <!-- 웹폰트 (고운바탕 & 프리텐다드) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #f4f4f4;
+      font-family: 'Pretendard', sans-serif;
+      color: #333;
+      line-height: 1.7;
+    }
+    /* 모바일 화면 폭 중앙 정렬 */
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      box-shadow: 0 0 20px rgba(0,0,0,0.05);
+      overflow: hidden;
+    }
+    section { padding: 60px 24px; text-align: center; }
+    .serif { font-family: 'Gowun Batang', serif; }
+
+    /* 1. 메인 표지 */
+    .hero { padding: 0; }
+    .hero img { width: 100%; display: block; object-fit: cover; }
+    .hero-text { padding: 40px 20px; }
+    .hero-text h1 { font-size: 22px; font-weight: 400; letter-spacing: 2px; margin-bottom: 12px; }
+    .hero-text p { font-size: 14px; color: #666; }
+
+    /* 2. 초대 문구 & 혼주 */
+    .invite-msg { font-size: 15px; white-space: pre-line; margin-bottom: 36px; }
+    .parents { font-size: 14px; color: #444; line-height: 2; }
+    .parents strong { color: #111; }
+
+    /* 3. 갤러리 그리드 */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-top: 24px;
+    }
+    .gallery-grid img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 4. 오시는 길 버튼 */
+    .map-btns { display: flex; gap: 8px; justify-content: center; margin-top: 20px; }
+    .btn {
+      padding: 10px 16px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      text-decoration: none;
+      color: #333;
+      font-size: 13px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    /* 5. 계좌번호 아코디언 */
+    details {
+      margin: 10px 0;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      text-align: left;
+      overflow: hidden;
+    }
+    summary {
+      padding: 14px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #fafafa;
+      list-style: none;
+    }
+    .account-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      border-top: 1px solid #eee;
+      font-size: 13px;
+    }
+    .copy-btn {
+      padding: 5px 10px;
+      font-size: 12px;
+      background: #333;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* 토스트 알림 */
+    #toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.8);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-size: 13px;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    #toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 표지 -->
+    <section class="hero">
+      <img src="images/main.jpg" alt="웨딩 메인 사진" />
+      <div class="hero-text serif">
+        <h1>OOO &nbsp;|&nbsp; OOO</h1>
+        <p>2026. 00. 00 (토) 오후 0:00<br />OO웨딩홀 O층 OO홀</p>
+      </div>
+    </section>
+
+    <!-- 초대 문구 -->
+    <section>
+      <p class="invite-msg serif">
+        서로 다른 두 사람이 만나
+        사랑으로 하나 되는 날,
+        귀한 걸음으로 축복해 주시면
+        더없는 기쁨으로 간직하겠습니다.
+      </p>
+      <div class="parents">
+        <div>김OO · 이OO의 장남 <strong>OOO</strong></div>
+        <div>박OO · 최OO의 장녀 <strong>OOO</strong></div>
+      </div>
+    </section>
+
+    <!-- 갤러리 -->
+    <section>
+      <h2 class="serif" style="font-size:18px; font-weight:400;">GALLERY</h2>
+      <div class="gallery-grid">
+        <img src="images/gallery/01.jpg" alt="웨딩사진 1" />
+        <img src="images/gallery/02.jpg" alt="웨딩사진 2" />
+        <img src="images/gallery/03.jpg" alt="웨딩사진 3" />
+      </div>
+    </section>
+
+    <!-- 오시는 길 -->
+    <section>
+      <h2 class="serif" style="font-size:18px; font-weight:400;">LOCATION</h2>
+      <p style="font-size:14px; margin-top:16px;">서울특별시 OO구 OO로 00, OO웨딩홀 O층</p>
+      <div class="map-btns">
+        <a href="https://map.naver.com/" target="_blank" class="btn">네이버지도</a>
+        <a href="https://map.kakao.com/" target="_blank" class="btn">카카오맵</a>
+        <a href="https://tmap.life/" target="_blank" class="btn">티맵</a>
+      </div>
+    </section>
+
+    <!-- 마음 전하실 곳 -->
+    <section>
+      <h2 class="serif" style="font-size:18px; font-weight:400; margin-bottom:20px;">마음 전하실 곳</h2>
+      <details>
+        <summary>신랑측 계좌번호 보기</summary>
+        <div class="account-item">
+          <div>신랑 OOO<br /><strong>신한 110-000-000000</strong></div>
+          <button class="copy-btn" onclick="copyText('110-000-000000')">복사</button>
+        </div>
+      </details>
+      <details>
+        <summary>신부측 계좌번호 보기</summary>
+        <div class="account-item">
+          <div>신부 OOO<br /><strong>국민 000000-00-000000</strong></div>
+          <button class="copy-btn" onclick="copyText('000000-00-000000')">복사</button>
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <div id="toast">계좌번호가 복사되었습니다.</div>
+
+  <script>
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2000);
+      });
+    }
+  </script>
+</body>
+</html>
